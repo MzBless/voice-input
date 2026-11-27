@@ -1,0 +1,8 @@
+{
+  "openrouterApiKey": "",
+  "baseUrl": "https://openrouter.ai/api/v1",
+  "sttModel": "mistralai/voxtral-small-24b-2507",
+  "polishModel": "deepseek/deepseek-chat",
+  "language": "zh",
+  "debug": false
+}

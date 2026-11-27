@@ -1,0 +1,7 @@
+node_modules/
+dist/
+out/
+release/
+build.log
+config.local.json
+samples/

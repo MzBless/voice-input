@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>VoiceInput 设置</title>
+<style>
+  :root { --brand: #4f46e5; --text: #1f2330; --muted: #6b7280; --line: #e5e7eb; --ok: #16a34a; --err: #dc2626; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; color: var(--text); background: #f6f7fb; font-size: 14px; }
+  .wrap { padding: 22px 26px 18px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin-bottom: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+  .card h2 { font-size: 14px; margin: 0 0 10px; }
+  label { display: block; font-weight: 600; margin: 10px 0 6px; }
+  label:first-child { margin-top: 0; }
+  .row { display: flex; gap: 8px; }
+  input[type=text], input[type=password] { width: 100%; padding: 9px 11px; border: 1px solid #cfd4dc; border-radius: 8px; font-size: 14px; font-family: Consolas, "Microsoft YaHei UI", monospace; }
+  input:focus { outline: 2px solid #c7d2fe; border-color: var(--brand); }
+  button { font-family: inherit; font-size: 14px; border-radius: 8px; padding: 9px 16px; border: 1px solid #cfd4dc; background: #fff; cursor: pointer; }
+  button:hover:not(:disabled) { background: #f3f4f6; }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  button.primary:hover:not(:disabled) { background: #4338ca; }
+  button:disabled { opacity: .55; cursor: default; }
+  .hint { color: var(--muted); font-size: 12.5px; margin-top: 6px; line-height: 1.6; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; }
+  kbd { background: #eef0f6; border: 1px solid #d5d9e5; border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; font-family: Consolas, monospace; font-size: 12.5px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 4px; }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+  #results { margin-top: 12px; display: none; }
+  .step { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); align-items: flex-start; }
+  .step:first-child { border-top: 0; }
+  .badge { flex: none; min-width: 44px; text-align: center; font-size: 12px; padding: 2px 6px; border-radius: 10px; color: #fff; }
+  .badge.ok { background: var(--ok); } .badge.err { background: var(--err); } .badge.skip { background: #9ca3af; }
+  .step .name { font-weight: 600; word-break: break-all; }
+  .step .detail { color: var(--muted); font-size: 12.5px; word-break: break-all; }
+  #msg { margin-top: 10px; min-height: 20px; font-size: 13px; }
+  #msg.ok { color: var(--ok); } #msg.err { color: var(--err); }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 4px; word-break: break-all; }
+  a { color: var(--brand); cursor: pointer; text-decoration: none; } a:hover { text-decoration: underline; }
+  .env { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; margin-top: 8px; display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>VoiceInput 设置</h1>
+  <div class="sub">填写 API Key 后即可使用。按下快捷键说话,文字会插入当前的输入框。</div>
+
+  <div class="card">
+    <label for="key">OpenRouter API Key</label>
+    <div class="row">
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-...">
+      <button id="toggle" type="button" style="white-space:nowrap">显示</button>
+    </div>
+    <div class="hint" id="keyHint">Key 保存在本机的配置文件中(明文),不会上传到别处。</div>
+    <div class="env" id="envWarn">检测到系统环境变量 OPENROUTER_API_KEY,它的优先级高于这里填写的 Key。</div>
+  </div>
+
+  <div class="card">
+    <h2>使用方法</h2>
+    <div class="keys">
+      <kbd>Ctrl + Alt + Space</kbd><span>按住说话,松开后自动整理并插入</span>
+      <kbd>点按一下</kbd><span>快速点一下开始说话,说完再点一下结束</span>
+    </div>
+    <div class="hint">托盘图标(任务栏右下角,可能在 ^ 折叠里)的右键菜单可以打开本窗口、复制最近一次结果。</div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>高级设置</summary>
+      <label for="stt">听写模型(必须能接收 wav 音频)</label>
+      <input id="stt" type="text" spellcheck="false">
+      <label for="polish">润色模型</label>
+      <input id="polish" type="text" spellcheck="false">
+      <label for="base">接口地址</label>
+      <input id="base" type="text" spellcheck="false">
+      <div class="hint"><a id="reset">恢复默认值</a></div>
+    </details>
+  </div>
+
+  <div class="actions">
+    <button id="test" type="button">测试连接</button>
+    <button id="save" type="button" class="primary">保存</button>
+  </div>
+  <div id="results" class="card"></div>
+  <div id="msg"></div>
+  <div class="foot">配置文件:<span id="file"></span> <a id="open">打开</a></div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>
